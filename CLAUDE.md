@@ -2,7 +2,7 @@
 
 Repo de GitHub Pages de MMercedesEnglish. Sitio estático: no hay build, no hay backend. Lo que está en la raíz del repo es lo que se publica.
 
-URL publicada: https://marraiz2024-lgtm.github.io/
+URL publicada: https://mmercedesenglish.com/
 Última revisión de la página en vivo: 13 oct 2026.
 
 Las microclases (`microclase-*.html`, `.pptx`, `audio/`, `tools/`) se rigen por `AGENTS.md`. Este archivo cubre la landing (`index.html`) y sus recursos.

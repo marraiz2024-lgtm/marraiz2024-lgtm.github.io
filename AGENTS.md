@@ -78,7 +78,7 @@ Para incorporar sus grabaciones:
 ## Publicar
 1. Rama nueva, commit, push. Abre pull request solo si Mercedes lo pide.
 2. Mercedes fusiona. GitHub Pages tarda 1 a 3 minutos (pestaña Actions, "pages build and deployment" en verde).
-3. Los archivos de la raíz de `main` son públicos: `https://marraiz2024-lgtm.github.io/<archivo>`. El PPTX incluye las notas del orador. Ofrece una versión sin notas si ella no quiere publicarlas.
+3. Los archivos de la raíz de `main` son públicos: `https://mmercedesenglish.com/<archivo>`. El PPTX incluye las notas del orador. Ofrece una versión sin notas si ella no quiere publicarlas.
 4. Para recargar sin caché: Ctrl+F5.
 
 ## Lista final antes de entregar
