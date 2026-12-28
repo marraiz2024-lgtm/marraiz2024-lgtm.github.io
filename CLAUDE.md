@@ -25,6 +25,7 @@ Las microclases (`microclase-*.html`, `.pptx`, `audio/`, `tools/`) se rigen por 
 - `index.html`: página principal (unos 34 KB), sin CSS ni JS integrados.
 - `styles.css`: estilos de la landing.
 - `app.js`: menú móvil, mini práctica, asistente de consulta por WhatsApp, scrollytelling del método y carga de la escena 3D.
+- `contador.js`: contador de visitas y clics. Cada página contada lo carga con una línea antes de `</body>`.
 - `assets/`: `scene.js` (resaltador 3D, Three.js, 536 KB), `highlighter.svg` (resaltador fijo de respaldo), `fonts/`, `tabla-tiempos.png`, `social-preview.png` y `favicon.svg`.
 - `tips/`: lecciones web de los reels. `tips/index.html`, `lecciones.json` y una carpeta por lección. Enlazada desde Recursos y el pie de la portada.
 - `guia-inicio-clases.html`: guía de inicio de clases, con `noindex`. No va en el sitemap.
@@ -96,6 +97,7 @@ El formulario de Brevo se probó de punta a punta en octubre de 2026 y funcionab
 ## Integraciones externas
 
 - Dominio: `mmercedesenglish.com`, comprado en Namecheap el 13 dic 2026 y conectado a GitHub Pages con HTTPS. La dirección `marraiz2024-lgtm.github.io` redirige. Usa siempre el dominio propio en enlaces públicos.
+- Visitas: GoatCounter (28 dic 2026), sin cookies. Panel en `mmercedesenglish.goatcounter.com`, con la cuenta de Mercedes. Cuenta la portada, Tips y las lecciones, además de los clics en WhatsApp, canal, redes y recursos y los envíos del formulario de la guía. Toda lección nueva en `tips/` lleva `<script src="../../contador.js" defer></script>` antes de `</body>`. `assets/goatcounter-count.js` es una copia del script oficial (licencia ISC). Nunca enviar al contador nombres, correos ni respuestas.
 - Brevo: workflow con un disparador (contacto agregado a la lista 2). Envía la plantilla "Welcome Email on List Addition" con el enlace a Primeros Pasos en Inglés (Nivel 0).
 - ManyChat (plan gratuito): dos flujos en Instagram ligados a publicaciones concretas. PRIMERO entrega Primeros Pasos. CIMIENTOS entrega El Inglés del Presente.
 - WhatsApp: número y canal ya enlazados en la página. Los textos prellenados van codificados en la URL. Conservar la codificación al editar.
@@ -106,10 +108,6 @@ El formulario de Brevo se probó de punta a punta en octubre de 2026 y funcionab
 Bloqueante:
 
 - Dirección física para correos salientes (requisito CAN-SPAM). Pospuesto. Opciones: apartado postal USPS o buzón privado. Hasta resolverlo, el envío masivo no está completo.
-
-Calidad:
-
-- Analítica: no hay ninguna implementada. Decidir herramienta antes de instalar nada.
 
 Marca:
 
