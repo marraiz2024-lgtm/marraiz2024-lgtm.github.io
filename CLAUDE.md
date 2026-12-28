@@ -3,7 +3,7 @@
 Repo de GitHub Pages de MMercedesEnglish. Sitio estático: no hay build, no hay backend. Lo que está en la raíz del repo es lo que se publica.
 
 URL publicada: https://mmercedesenglish.com/
-Última revisión de la página en vivo: 13 oct 2026.
+Última revisión de este archivo contra el repo y la página en vivo: 28 dic 2026.
 
 Las microclases (`microclase-*.html`, `.pptx`, `audio/`, `tools/`) se rigen por `AGENTS.md`. Este archivo cubre la landing (`index.html`) y sus recursos.
 
@@ -17,35 +17,62 @@ Las microclases (`microclase-*.html`, `.pptx`, `audio/`, `tools/`) se rigen por 
 - No generes contenido, imágenes ni secciones nuevas si no se pidieron. Espera parámetros.
 - Revisa el resultado antes de entregarlo: abre la página en local y comprueba enlaces, anclas y vista móvil.
 - Si Mercedes corrige algo y da su razonamiento, aplica la corrección. No le expliques de vuelta su propio argumento.
-- Prueba en local con `python3 -m http.server` desde la raíz del repo.
+- Prueba en local con `python3 -m http.server` desde la raíz del repo. En `localhost` y `127.0.0.1`, `app.js` intenta cargar `diagnostics.js`, que no está en el repo: ese error 404 en la consola es esperado.
+- `index.html`, `styles.css`, `app.js` y este archivo usan saltos de línea CRLF. Consérvalos al editar.
 
 ## Estructura del repo
 
-- `index.html`: página principal, un solo archivo con CSS y JS integrados.
-- `mapa-16-tiempos-verbales.png`: tabla de tiempos verbales, enlazada como archivo aparte.
-- `flashcards_gramatica_ingles_v3.html`: tarjetas interactivas, enlazadas desde la sección de recursos.
+- `index.html`: página principal (unos 34 KB), sin CSS ni JS integrados.
+- `styles.css`: estilos de la landing.
+- `app.js`: menú móvil, mini práctica, asistente de consulta por WhatsApp, scrollytelling del método y carga de la escena 3D.
+- `assets/`: `scene.js` (resaltador 3D, Three.js, 536 KB), `highlighter.svg` (resaltador fijo de respaldo), `fonts/`, `tabla-tiempos.png`, `social-preview.png` y `favicon.svg`.
+- `tips/`: lecciones web de los reels. `tips/index.html`, `lecciones.json` y una carpeta por lección. Enlazada desde Recursos y el pie de la portada.
+- `guia-inicio-clases.html`: guía de inicio de clases, con `noindex`. No va en el sitemap.
+- `mapa-16-tiempos-verbales.png`: tabla de tiempos verbales.
+- `flashcards_gramatica_ingles_v3.html`: tarjetas interactivas, enlazadas desde Recursos.
 - `microclase-*.html`, `microclase-*.pptx`, `microclase-*-avatar.webp`, `audio/`, `tools/`: microclases. Ver `AGENTS.md`.
+- `CNAME`: dominio propio. No borrar ni editar: sin él, la página deja de responder en `mmercedesenglish.com`.
+- `sitemap.xml`: portada, Tips y cada lección. Al publicar una lección nueva en `tips/`, agrega su URL aquí.
+- `404.html`, `robots.txt`.
 - `AGENTS.md`: instrucciones para Codex y otros agentes, centradas en las microclases.
 - `README.md`: contiene una versión antigua de la landing. La clave de Brevo que aparece ahí está desactivada (confirmado).
-- `AVATAR_CON_LENTES-removebg-preview.png`: avatar ilustrado retirado. No lo usa `index.html`. Se deja en el repo por decisión de Mercedes.
 
 Confirma con `ls` si hay más archivos antes de asumir que esta lista está completa.
 
-## Estado de la página (revisión del 13 oct 2026)
+## Estado de la página (revisión del 28 dic 2026)
 
-Secciones en orden: 01 Método, 02 Tu punto de partida, 03 Así aprendemos, 04 Prueba el método (mini lección interactiva de saludos), 05 Programa, 06 Recursos gratuitos, 07 Sobre Mercedes, Testimonios (sin número, por decisión), 08 FAQ, 09 Recibe tu guía (formulario Brevo), 10 Hablemos (formulario de 3 pasos que arma un mensaje de WhatsApp en el navegador), Privacidad.
+Diseño vigente desde el 21 oct 2026 (PR #23). Las secciones no llevan número visible. En orden, con su ancla:
 
-En móvil, el menú entra en pantalla y se despliega. Revisado y correcto.
+1. Inicio (`#inicio`): "Aprende a comunicarte en inglés.", tarjeta "Good morning." y resaltador 3D.
+2. La forma MMercedesEnglish (`#metodo`): 4 pasos, con scrollytelling.
+3. Una pequeña práctica (`#prueba`): mini práctica interactiva de saludos.
+4. Clases para tus objetivos (`#programa`).
+5. Para seguir practicando (`#recursos`).
+6. Primeros Pasos en Inglés (`#guia`): formulario de Brevo.
+7. Detrás de MMercedesEnglish (`#mercedes`): texto en primera persona con la formación de Mercedes (PR #25). Sin foto por ahora: firma "Mercedes.".
+8. Voces de la comunidad (`#testimonios`).
+9. Antes de empezar (`#faq`).
+10. Hablemos de tu inglés (`#contacto`): asistente de 3 pasos que arma un mensaje de WhatsApp en el navegador.
+
+Además, Privacidad (`#privacidad`), que se despliega.
 
 Contenido vigente:
 
-- Clases individuales: $40 al mes. Grupales: $25 al mes por participante. 8 clases de 40 minutos, material digital incluido. Pago quincenal posible.
-- Evaluación diagnóstica independiente: $10, informe en 48 horas.
-- Pagos coordinados por WhatsApp, fuera de la página. Pago Móvil para Venezuela, Zelle para otros países.
-- Recursos gratuitos sin registro: tabla de tiempos verbales y flashcards. Los Cimientos del Inglés (Módulo 1) se entrega por el canal de WhatsApp.
+- Clases individuales: USD 40 al mes, 8 clases de 40 minutos y material digital. Se puede pagar en dos cuotas quincenales de USD 20.
+- Clases grupales: USD 25 al mes por persona, grupos de 3 a 4. Se puede pagar en dos cuotas quincenales de USD 12,5.
+- Inglés temático: precio a convenir.
+- Evaluación diagnóstica independiente: USD 10, informe en 48 horas.
+- Pagos en divisas o en bolívares al cambio del BCV, coordinados por WhatsApp. Pago Móvil para Venezuela, Zelle para otros países.
+- Recursos sin registro: tabla de tiempos verbales, tarjetas de gramática y Tips de inglés. Los Cimientos del Inglés (Módulo 1) se entrega en la bienvenida del canal de WhatsApp.
 - Testimonios anonimizados ("Mamá de una estudiante", "Estudiante").
 
-Auditoría del 13 oct 2026: las 13 anclas existen, sin IDs duplicados. Los enlaces externos responden. `index.html` pesa 66 KB, sin base64, sin rutas locales y sin claves. El formulario de Brevo se probó de punta a punta y funciona.
+El formulario de Brevo se probó de punta a punta en octubre de 2026 y funcionaba.
+
+## Movimiento y efectos
+
+- Inicio: resaltador 3D animado (`assets/scene.js`), cargado desde `app.js`. No se carga con movimiento reducido del sistema, ahorro de datos, `?movimiento=reducido` ni `?sin3d`; en esos casos queda la ilustración fija.
+- Scrollytelling en `#metodo` (10 dic 2026, PR #32): el paso del centro de la pantalla se resalta, los demás se atenúan y una línea amarilla avanza junto a los pasos. Código: último bloque de `app.js` y reglas `.method-steps.story` al final de `styles.css`. No se activa con movimiento reducido. Al imprimir se ve completo.
+- Decisión de Mercedes (10 dic 2026): no agregar más parallax ni efectos 3D.
 
 ## Reglas que no se rompen
 
@@ -60,13 +87,15 @@ Auditoría del 13 oct 2026: las 13 anclas existen, sin IDs duplicados. Los enlac
 ## Sistema visual
 
 - Paleta: navy `#0D1B3E`, amarillo `#FFD23F`, crema `#FFFBF0`. El dorado `#BE9100` no es color principal de marca; en la landing se usa solo en detalles finos (contorno de foco y dos bordes) y se conserva así por decisión de Mercedes. El verde solo indica algo correcto.
-- Tipografía: Big Shoulders Display (títulos) y Work Sans (texto).
+- Tipografía: BigShoulders Bold (títulos), WorkSans (texto) y Lora Italic (frases en itálica), servidas desde `assets/fonts/`.
 - Tagline fijo: "Tiny Tips, Big Progress".
-- Avatar: fotografía real de Mercedes, compuesta, nunca generada con IA. El avatar ilustrado está retirado. Lleva suéter negro de cuello en V, jeans oscuros, lentes color vino y aros dorados pequeños. Un solo prop por pieza.
-- No modificar el avatar ni inventar variantes. Si hace falta una imagen con ella, pide la foto.
+- Mercedes aparece solo en foto real o en video grabado en persona (regla del 11 dic 2026). Ningún avatar generado con IA, ni ilustrado ni animado. El archivo del avatar ilustrado se retiró del repo el 28 dic 2026.
+- En fotos: suéter negro de cuello en V o azul marino, jeans oscuros, lentes rectangulares color vino o negros y aros dorados pequeños o medianos. Un solo prop por pieza.
+- No modificar las fotos ni inventar variantes. Si hace falta una imagen con Mercedes, pide la foto.
 
 ## Integraciones externas
 
+- Dominio: `mmercedesenglish.com`, comprado en Namecheap el 13 dic 2026 y conectado a GitHub Pages con HTTPS. La dirección `marraiz2024-lgtm.github.io` redirige. Usa siempre el dominio propio en enlaces públicos.
 - Brevo: workflow con un disparador (contacto agregado a la lista 2). Envía la plantilla "Welcome Email on List Addition" con el enlace a Primeros Pasos en Inglés (Nivel 0).
 - ManyChat (plan gratuito): dos flujos en Instagram ligados a publicaciones concretas. PRIMERO entrega Primeros Pasos. CIMIENTOS entrega El Inglés del Presente.
 - WhatsApp: número y canal ya enlazados en la página. Los textos prellenados van codificados en la URL. Conservar la codificación al editar.
@@ -81,8 +110,7 @@ Bloqueante:
 Calidad:
 
 - Analítica: no hay ninguna implementada. Decidir herramienta antes de instalar nada.
-- Dominio propio: hoy es subdominio de GitHub Pages.
 
 Marca:
 
-- Fotos nuevas de Mercedes para el hero (hoy sin imagen) y para "Sobre Mercedes" (hoy un recuadro provisional con "MM").
+- Foto real para "Detrás de MMercedesEnglish". Las de noviembre de 2026 no se aprobaron. Espera una que Mercedes apruebe y súbela como archivo relativo.
