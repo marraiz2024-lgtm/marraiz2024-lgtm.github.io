@@ -1,0 +1,4 @@
+# GitHub Pages omite las carpetas que empiezan con guion bajo.
+# Esta contiene la letra manuscrita de las lecciones de tips/.
+include:
+  - _fuentes
