@@ -82,5 +82,19 @@
   "serie": "Real English",
   "descripcion": "Las tres preguntas de la caja del supermercado y cómo responderlas.",
   "fecha": "2026-12-29"
+ },
+ {
+  "slug": "did-you-buy",
+  "titulo": "Did you buy?",
+  "serie": "No digas...Di...",
+  "descripcion": "Con did el verbo va en forma base: Did you buy?, I didn't buy the tickets. Bought va solo.",
+  "fecha": "2026-12-29"
+ },
+ {
+  "slug": "go-went",
+  "titulo": "I go o I went",
+  "serie": "No digas...Di...",
+  "descripcion": "Con yesterday, last week o a month ago, el verbo va en pasado: go se convierte en went.",
+  "fecha": "2026-12-29"
  }
 ]
