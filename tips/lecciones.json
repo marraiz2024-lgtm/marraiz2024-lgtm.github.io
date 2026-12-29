@@ -75,5 +75,12 @@
   "serie": "¿Cómo se dice...?",
   "descripcion": "En el restaurante pides the check. Account es la cuenta del banco.",
   "fecha": "2026-12-28"
+ },
+ {
+  "slug": "at-the-checkout",
+  "titulo": "At the checkout",
+  "serie": "Real English",
+  "descripcion": "Las tres preguntas de la caja del supermercado y cómo responderlas.",
+  "fecha": "2026-12-29"
  }
 ]
