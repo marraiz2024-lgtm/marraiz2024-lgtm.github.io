@@ -165,7 +165,7 @@ footer b i{font-style:normal;color:var(--yellow)}
         </div>
         <div class="pane" data-step="1">
           <h2 id="timeTitle">8:00 p. m.</h2>
-          <p>Hora de Mississippi (hora central). Más abajo verás a qué hora cae en tu país.</p>
+          <p>Hora central de Estados Unidos. Más abajo verás a qué hora cae en tu país.</p>
         </div>
         <div class="pane" data-step="2">
           <h2>8 clases al mes</h2>
@@ -230,7 +230,7 @@ footer b i{font-style:normal;color:var(--yellow)}
 <section class="sec" id="hora">
   <div class="wrap">
     <h2>Tu hora en tu país</h2>
-    <p class="lead">La clase siempre es a la misma hora de Mississippi. Como allá cambia el horario el 1 de noviembre (fin del horario de verano), en algunos países tu hora local se mueve una hora.</p>
+    <p class="lead">La clase siempre es a la misma hora central de Estados Unidos. Como allá cambia el horario el 1 de noviembre (fin del horario de verano), en algunos países tu hora local se mueve una hora.</p>
     <div class="tzwrap">
       <table>
         <thead><tr><th>Lugar</th><th>Hasta el 31 de oct.</th><th>Desde el 1 de nov.</th></tr></thead>
@@ -273,7 +273,7 @@ footer b i{font-style:normal;color:var(--yellow)}
 
 <script>
 (function(){
-  // Ajusta aquí la hora de la clase en Mississippi (formato 24 h). 20 = 8:00 p. m.
+  // Ajusta aquí la hora central de la clase (formato 24 h). 20 = 8:00 p. m.
   var CLASS_HOUR = 20;
 
   function fmt(h){
@@ -284,9 +284,9 @@ footer b i{font-style:normal;color:var(--yellow)}
   }
   document.getElementById("timeTitle").textContent = fmt(CLASS_HOUR);
 
-  // Tabla de zonas. Offsets UTC: Mississippi CDT -5 / CST -6.
+  // Tabla de zonas. Offsets UTC: hora central CDT -5 / CST -6.
   var zones = [
-    {n:"Mississippi (hora central)", a:-5, b:-6, ms:true},
+    {n:"Hora central de EE. UU.", a:-5, b:-6, ms:true},
     {n:"Venezuela", a:-4, b:-4},
     {n:"Colombia, Perú y Ecuador", a:-5, b:-5},
     {n:"México (Ciudad de México)", a:-6, b:-6}
