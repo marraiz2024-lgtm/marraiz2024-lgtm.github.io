@@ -31,7 +31,7 @@ Las microclases (`microclase-*.html`, `.pptx`, `audio/`, `tools/`) se rigen por 
 - `guia-inicio-clases.html`: guía de inicio de clases, con `noindex`. No va en el sitemap.
 - `mapa-16-tiempos-verbales.png`: tabla de tiempos verbales.
 - `flashcards_gramatica_ingles_v3.html`: tarjetas interactivas, enlazadas desde Recursos.
-- `microclase-*.html`, `microclase-*.pptx`, `microclase-*-avatar.webp`, `audio/`, `tools/`: microclases. Ver `AGENTS.md`.
+- `microclase-*.html`, `microclase-*.pptx`, `microclase-marca-mm.webp`, `audio/`, `tools/`: microclases. Ver `AGENTS.md`.
 - `CNAME`: dominio propio. No borrar ni editar: sin él, la página deja de responder en `mmercedesenglish.com`.
 - `sitemap.xml`: portada, Tips y cada lección. Al publicar una lección nueva en `tips/`, agrega su URL aquí.
 - `404.html`, `robots.txt`.

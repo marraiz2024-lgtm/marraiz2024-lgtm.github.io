@@ -23,7 +23,7 @@ Instrucciones para Codex y otros agentes de código. Este repositorio es la land
 
 Fuentes: Big Shoulders Display (títulos en mayúsculas), Work Sans (texto), Lora cursiva (frases en inglés), Nothing You Could Do (solo "Tip Mercedes").
 
-Avatar: es una foto real de Mercedes (cabello ondulado a los hombros, lentes burdeos, suéter azul marino). No la estires, recolores, redibujes ni generes otra. Cada microclase usa su copia: `microclase-<tema>-avatar.webp`.
+Imagen de Mercedes: ninguna microclase la lleva desde el 28 dic 2026. Se usa el círculo MM (`microclase-marca-mm.webp` en la página, `tools/microclase/panel-mm.png` en la presentación). Mercedes aparece solo en foto real aprobada por ella; nunca generes ni retoques una con IA.
 
 ## Qué es una microclase
 Dos archivos que cuentan lo mismo, en la raíz del repositorio:
@@ -45,11 +45,11 @@ Herramientas en `tools/microclase/`:
 3. Genera el PPTX:
    ```bash
    mkdir -p work && cd work && npm install pptxgenjs react-icons react react-dom sharp
-   NODE_PATH=$PWD/node_modules node ../tools/microclase/build_pptx.js salida.pptx avatar.webp
+   NODE_PATH=$PWD/node_modules node ../tools/microclase/build_pptx.js salida.pptx ../tools/microclase/panel-mm.png
    python3 ../tools/microclase/add_transitions.py salida.pptx final.pptx "2:fade,5:wipe,7:push,10:push,11:fade-slow"
    ```
-   Encabezado navy con logo MM, tagline "Tiny Tips, Big Progress" y pastilla "Beginner English Tips". Pie con marca, nivel, módulo y tema. Línea MY NOTES en láminas de contenido. Cuerpo desde 24 pt, máximo 3 bloques por lámina. Avatar grande solo en la portada.
-4. Genera la página copiando `tools/microclase/microclase_template.html` a `microclase-<tema>.html`. Cambia `SLUG`, el nombre del avatar y el arreglo `SCENES`. Claves de cada paso: `es`, `en`, `voice` (`'A'`, `'B'` o `'quiet'`), `rate`, `show`, `on`, `wait` con `label`, `listen`, `clear`, `take`, `done`.
+   Encabezado navy con logo MM, tagline "Tiny Tips, Big Progress" y pastilla "Beginner English Tips". Pie con marca, nivel, módulo y tema. Línea MY NOTES en láminas de contenido. Cuerpo desde 24 pt, máximo 3 bloques por lámina. Círculo MM grande solo en la portada.
+4. Genera la página copiando `tools/microclase/microclase_template.html` a `microclase-<tema>.html`. Cambia `SLUG` y el arreglo `SCENES`. Claves de cada paso: `es`, `en`, `voice` (`'A'`, `'B'` o `'quiet'`), `rate`, `show`, `on`, `wait` con `label`, `listen`, `clear`, `take`, `done`.
 5. Prueba con Playwright (Chromium sin cabeza no tiene voces: simula `speechSynthesis` o solo comprueba que no hay errores de página). Revisa en 1280 px y en 400 px de ancho, sin desbordes.
 6. Renderiza el PPTX a imágenes (LibreOffice, `soffice --headless --convert-to pdf` y `pdftoppm`) y mira cada diapositiva.
 
@@ -59,7 +59,7 @@ Herramientas en `tools/microclase/`:
 - El audio bajo y rápido (`voice:'quiet'`) es solo para la escena Situación. Los ejercicios van con volumen normal.
 - Revisa la pronunciación como lo haría un hablante nativo. Ejemplo: "I'd" se pronuncia /aɪd/, "ai-d, como *side* sin la s", no "aid".
 - No pidas al alumno acciones en un canal que no existe. La landing tiene un canal de WhatsApp, que no permite enviar audios. Si el guion no trae tarea, no la inventes.
-- La página es responsive. En la barra de título de la pantalla el avatar es un círculo de 40 px, sin animación. Mercedes pidió quitar el avatar grande y animado porque distraía.
+- La página es responsive. En la barra de título de la pantalla el logo MM es un círculo de 40 px, sin animación. Mercedes pidió quitar el avatar grande y animado porque distraía.
 - Al reemplazar texto en masa en el código, revisa que no se modifique la función que se está definiendo (una vez `stopAll()` se llamó a sí misma y la página dejó de funcionar).
 
 ## Voz de la docente
@@ -86,7 +86,7 @@ Para incorporar sus grabaciones:
 2. Los tiempos coinciden y no superan la duración pedida.
 3. Ninguna indicación para el profesor es visible para el alumno.
 4. Solo la escena Situación tiene audio bajo.
-5. El avatar conserva proporción original y marca.
+5. No aparece ninguna imagen de Mercedes generada con IA.
 6. Las ayudas de pronunciación y las frases suenan naturales.
 7. Ninguna tarea depende de un canal que no existe.
 8. El mensaje final dice qué no se pudo verificar y qué falta publicar.
