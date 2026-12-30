@@ -8,7 +8,7 @@
   @font-face { font-family: "Work Sans"; src: url("../../assets/fonts/WorkSans-Bold.woff2") format("woff2"); font-weight: 700; }
   @font-face { font-family: "Lora"; src: url("../../assets/fonts/Lora-Italic.woff2") format("woff2"); font-style: italic; }
 
-  :root { --navy: #0D1B3E; --amarillo: #FFD23F; --crema: #FFFBF0; --blanco: #FFFFFF; }
+  :root { --navy: #0D1B3E; --amarillo: #FFD23F; --dorado: #BE9100; --crema: #FFFBF0; --blanco: #FFFFFF; }
   html, body { margin: 0; width: 720px; height: 1280px; overflow: hidden; background: var(--crema); }
 
   /* Escena: tres planos de profundidad bajo una sola cámara en perspectiva. */
@@ -21,7 +21,7 @@
 
   /* Plano medio: la tarjeta. */
   #medio { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 420px; box-sizing: border-box; }
-  .objeto { position: relative; transform-style: preserve-3d; }
+  .objeto { position: relative; width: max-content; white-space: nowrap; transform-style: preserve-3d; }
   .sombra { position: absolute; left: 50%; width: 260px; height: 46px; margin-left: -130px; border-radius: 50%;
     background: radial-gradient(ellipse, rgba(13,27,62,.28) 0%, rgba(13,27,62,0) 70%); filter: blur(6px); }
 
@@ -29,7 +29,7 @@
   .ficha { position: relative; transform-style: preserve-3d; }
   .ficha .cara { position: relative; padding: 30px 54px 20px; border-radius: 32px; background: var(--amarillo);
     font: 700 200px/1 "Big Shoulders", sans-serif; color: var(--navy); letter-spacing: 1px; }
-  .ficha .canto { position: absolute; inset: 0; border-radius: 32px; background: var(--amarillo); filter: brightness(.72);
+  .ficha .canto { position: absolute; inset: 0; border-radius: 32px; background: var(--dorado);
     transform: translateZ(-34px); }
   .glosa { margin-top: 64px; font: italic 44px/1.2 "Lora", serif; color: var(--navy); text-align: center; }
 
@@ -92,6 +92,10 @@ const cerca = document.getElementById('cerca');
 const sal = x => { const c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }; // easeOutBack suave
 const suave = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3);
 
+// Si la tarjeta es más ancha que el espacio seguro, se reduce para que nada salga del cuadro.
+const ANCHO_MAX = 590;
+let escala = 1;
+
 window.cuadro = function (t) {
   // Cámara: deriva lenta y continua. Es lo que crea el paralaje entre planos.
   const u = t / DUR;
@@ -113,7 +117,7 @@ window.cuadro = function (t) {
     p.nodo.style.transform = `translateZ(${z}px) rotateX(${(1 - s) * 28}deg)`;
     llegada = Math.max(llegada, s);
   });
-  objeto.style.transform = `rotateX(${giroX}deg) rotateY(${giroY}deg)`;
+  objeto.style.transform = `rotateX(${giroX}deg) rotateY(${giroY}deg) scale3d(${escala}, ${escala}, ${escala})`;
 
   // Sombra en el piso: se separa y se aclara cuando la tarjeta "flota" alto, y se corre contra la cámara.
   const flota = 1 + 0.04 * Math.sin(t * 2.2);
@@ -127,7 +131,7 @@ window.cuadro = function (t) {
     glosa.style.transform = `translate3d(0, ${(1 - k) * 24}px, 20px)`;
   }
 };
-window.listo = document.fonts.ready.then(() => { window.cuadro(0); return true; });
+window.listo = document.fonts.ready.then(() => { escala = Math.min(1, ANCHO_MAX / objeto.offsetWidth); window.cuadro(0); return true; });
 </script>
 </body>
 </html>
