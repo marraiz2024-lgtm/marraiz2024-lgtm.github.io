@@ -199,7 +199,7 @@
   .start-in p{margin-top:12px}.tagline{font-size:12px;color:var(--white)}
   button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
   button:disabled{opacity:.5;cursor:default}.timing{margin-top:14px;font-size:14px;line-height:1.5}
-  #elapsed{font-variant-numeric:tabular-nums}.bar{border:1px solid var(--navy)}
+  .bar{border:1px solid var(--navy)}
   [hidden]{display:none!important}.sub i{font-family:'Lora',serif}
   @media(max-width:520px){main{padding:18px 14px 0}.topbar{padding:12px 14px}.brand{margin-left:0;width:100%}.panel{padding:16px}.screen-head{padding-left:12px}.controls{gap:8px}.controls button{padding:10px 13px}.bar{flex-basis:100%}.caption{overflow-wrap:anywhere}.rrow{grid-template-columns:1fr}.rrow .rb{justify-content:flex-start}}
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -214,16 +214,16 @@
 <div class="start" id="start"><div class="start-in">
 <img src="microclase-marca-mm.webp" alt="MMercedesEnglish">
 <h2>Can, can't y could</h2><p>Una microclase para hablar de tus habilidades y pedir ayuda. Escucha, piensa y responde.</p>
-<button class="main" id="go" type="button">Comenzar</button><p style="margin-top:14px"><button id="recordStart" type="button">Grabar mi voz en español</button></p><div class="nov" id="novoice"></div></div></div>
+<button class="main" id="go" type="button">Comenzar</button><div class="nov" id="novoice"></div></div></div>
 <div class="topbar"><div class="topbar-in"><div class="mm">MM</div><span class="pill">Beginner English Tips</span><span class="pill alt">Microclase</span><div class="brand">MMercedes<b>English</b><div class="tagline">Tiny Tips, Big Progress</div></div></div></div>
 <main><h1>Can, can't y <span>could</span></h1><p class="sub">Tus habilidades y una forma amable de pedir ayuda.</p>
 <div class="stage"><div class="avatar-card" id="avatar"><img class="photo" src="microclase-marca-mm.webp" alt="MMercedesEnglish"></div>
 <div class="screen"><div class="screen-head"><span class="time" id="time"></span><span class="ttl" id="ttl"></span></div><div class="panel" id="panel"></div><div class="caption" id="cap" aria-live="polite" aria-atomic="true"></div></div>
 <div class="controls"><button id="prev" type="button">‹ Anterior</button><button class="main" id="play" type="button">Pausar</button><button id="next" type="button">Siguiente ›</button><div class="bar" role="progressbar" aria-label="Avance de la microclase" aria-valuemin="0" aria-valuemax="380" aria-valuenow="0"><i id="bar"></i></div></div>
-<p class="timing"><span id="elapsed">0:00</span> / 6:20 · Puedes pausar o volver a una escena.</p>
+<p class="timing">Puedes pausar o volver a una escena.</p>
 <nav class="chips" id="chips" aria-label="Escenas"></nav><div class="vbox"><button id="vtest-es" type="button">Probar voz en español</button><button id="vtest" type="button">Probar voz en inglés</button><span id="vstatus" role="status"></span></div>
 <details class="voz"><summary>Voces femeninas del navegador</summary><label>Español <select id="vses"></select></label><label>Inglés <select id="vsen"></select></label><p class="timing">La selección automática reconoce voces femeninas por su nombre. Escúchalas para confirmar cómo suenan en tu dispositivo.</p></details>
-<div class="vbox"><button id="recordOpen" type="button" aria-controls="rec" aria-expanded="false">Grabar mi voz en español</button></div>
+<div class="vbox" id="recordBox" hidden><button id="recordOpen" type="button" aria-controls="rec" aria-expanded="false">Grabar mi voz en español</button></div>
 </div>
   <section class="next" id="cierre-can-cant-could" aria-labelledby="nextTitle">
     <div>
@@ -272,9 +272,9 @@ function pickVoices(){
   select.onchange=()=>{voices[lang]=voiceLists[lang][Number(select.value)];stopAll();};
  }
  const missing=['es','en'].filter(lang=>!voices[lang]).map(lang=>lang==='es'?'español':'inglés');
- const warning=missing.length?'No se detectó una voz femenina local reconocida en '+missing.join(' y ')+'. Puedes seguir los subtítulos y grabar los textos en español con tu voz.':'';
+ const warning=missing.length?'No se detectó una voz femenina local reconocida en '+missing.join(' y ')+'. Puedes seguir los subtítulos.':'';
  $('novoice').textContent=warning;
- setStatus(warning||'Voces femeninas seleccionadas: '+voices.es.name+' / '+voices.en.name+'. Tus grabaciones tienen prioridad.');
+ setStatus(warning||'Voces femeninas seleccionadas: '+voices.es.name+' / '+voices.en.name+'.');
 }
 function stopAll(){audioToken++;if(synth)synth.cancel();if(curAudio){curAudio.pause();curAudio=null;}if(curURL){URL.revokeObjectURL(curURL);curURL=null;}}
 // Voz publicada de la docente: audio/<SLUG>/manifest.json. Si falta una línea, se usa la voz del navegador.
@@ -290,7 +290,7 @@ async function speakCue(c,key){
  u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))setStatus('No se pudo usar esta voz. Sigue el subtítulo o elige otra voz local.');};synth.speak(u);
 }
 function drawScene(){
- const sc=SCENES[idx];$('time').textContent=sc.time;$('ttl').textContent=sc.ttl;$('panel').replaceChildren();
+ const sc=SCENES[idx];$('time').textContent=fmt(sc.start);$('ttl').textContent=sc.ttl;$('panel').replaceChildren();
  sc.blocks.forEach((b,k)=>{const card=document.createElement('section');card.className='lesson-block '+b.kind;card.id='block-'+k;
  const label=document.createElement('h2');label.className='label';label.textContent=b.label;
  const text=document.createElement('p');text.className='expression';text.textContent=b.text;if(b.kind==='en'||b.kind==='tip')text.lang='en';
@@ -300,7 +300,7 @@ function drawScene(){
 }
 function paint(){
  const sc=SCENES[idx];sc.blocks.forEach((b,k)=>$('block-'+k).hidden=elapsed<b.reveal);
- const total=complete?380:sc.start+elapsed;$('elapsed').textContent=fmt(total);$('bar').style.width=(total/380*100)+'%';document.querySelector('.bar').setAttribute('aria-valuenow',Math.floor(total));
+ const total=complete?380:sc.start+elapsed;$('bar').style.width=(total/380*100)+'%';document.querySelector('.bar').setAttribute('aria-valuenow',Math.floor(total));
  let current=0;sc.steps.forEach((c,k)=>{if(c.at<=elapsed)current=k;});const c=sc.steps[current];
  if(lastCue!==current){lastCue=current;const cap=$('cap');cap.className='caption'+(c.en?' en':c.wait?' wait':'');cap.lang=c.en?'en':'es';cap.textContent=c.es||c.en||c.label||'';if(playing&&(c.es||c.en))speakCue(c,c.key);else stopAll();}
  if(c.wait){$('cap').textContent=c.label+' · '+Math.max(0,Math.ceil(c.at+c.wait-elapsed))+' s';}
@@ -332,7 +332,7 @@ $('go').onclick=()=>jump(0);
 $('play').onclick=()=>{if(recording.key||recording.requesting||recording.saving){recorderStatus('Termina de grabar este texto antes de reproducir la clase.');return;}if(complete){jump(0);return;}if(playing){pause();return;}playing=true;anchor=performance.now()-elapsed*1000;lastCue=-1;$('play').textContent='Pausar';paint();};
 $('prev').onclick=()=>jump(Math.max(0,idx-1));$('next').onclick=()=>jump(Math.min(SCENES.length-1,idx+1));
 $('vtest').onclick=()=>{if(recording.key||recording.requesting||recording.saving)return;pause();stopAll();setStatus(voices.en?'Prueba de la voz femenina en inglés.':'No hay una voz femenina local reconocida en inglés.');speakCue({en:'Could you help me, please?'},'voice-test-en');};
-$('vtest-es').onclick=()=>{if(recording.key||recording.requesting||recording.saving)return;pause();stopAll();setStatus(voices.es?'Prueba de la voz femenina en español.':'No hay una voz femenina local reconocida en español. Puedes grabar tu propia voz.');speakCue({es:'Hola, esta es la voz en español.'},'voice-test-es');};
+$('vtest-es').onclick=()=>{if(recording.key||recording.requesting||recording.saving)return;pause();stopAll();setStatus(voices.es?'Prueba de la voz femenina en español.':'No hay una voz femenina local reconocida en español.');speakCue({es:'Hola, esta es la voz en español.'},'voice-test-es');};
 if(synth){synth.addEventListener('voiceschanged',pickVoices);}pickVoices();drawScene();paint();setInterval(update,100);
 window.addEventListener('pagehide',stopAll);
 function openDb(){
@@ -463,9 +463,9 @@ async function initializeRecorder(){
   $('rclear').onclick=async()=>{if(!confirm('¿Borrar todas tus grabaciones en español de este navegador?'))return;stopPreview();for(const l of lines){if(have[l.key])await idbDel(l.key);delete have[l.key];}paintAll();recorderStatus('Grabaciones borradas.');};
   paintAll();recorderReady=true;
 }
-$('recordOpen').onclick=setupRecorder;$('recordStart').onclick=setupRecorder;$('recordClose').onclick=closeRecorder;
+$('recordOpen').onclick=setupRecorder;$('recordClose').onclick=closeRecorder;
 window.addEventListener('pagehide',()=>{clearTimeout(recording.timer);releaseMicrophone();stopPreview();});
-if(location.hash.toLowerCase()==='#grabar'){setupRecorder();}
+if(location.hash.toLowerCase()==='#grabar'){$('recordBox').hidden=false;setupRecorder();}
 </script>
 <script src="contador.js" defer></script><!-- Embedded font licenses (SIL Open Font License):
 Google Inc.
