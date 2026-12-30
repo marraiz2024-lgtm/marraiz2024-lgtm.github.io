@@ -96,5 +96,12 @@
   "serie": "No digas...Di...",
   "descripcion": "Con yesterday, last week o a month ago, el verbo va en pasado: go se convierte en went.",
   "fecha": "2026-12-29"
+ },
+ {
+  "slug": "at-the-library",
+  "titulo": "At the library",
+  "serie": "Real English",
+  "descripcion": "Tres preguntas para sacar la tarjeta de la biblioteca y llevarte libros prestados.",
+  "fecha": "2026-12-29"
  }
 ]
