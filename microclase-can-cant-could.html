@@ -148,6 +148,41 @@
   .rrow .ok{font-weight:700;font-size:13px}
   .rrow.rec{background:var(--yellow)}
   .vbox{margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}#vstatus{font-size:14px;flex:1;min-width:200px}#vstatus.warn{font-weight:700}
+  /* Invitación: siempre visible debajo de la clase. Al terminar pasa a navy (.fin) */
+  .next{margin-top:28px;background:var(--white);color:var(--navy);border:2px solid var(--navy);border-radius:20px;padding:22px 26px;
+      display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;scroll-margin:16px;transition:background .4s,color .4s}
+  .next h2{font:800 28px/1.05 'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:.5px}
+  .next h3{font:800 24px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:.5px}
+  .next p{font-size:16px;line-height:1.5;margin-top:8px}
+  .next form{margin-top:14px}
+  .next form>label{display:block;font-weight:600;font-size:15px}
+  .next .fila{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .next input[type=email]{flex:1 1 220px;min-width:0;font:500 16px 'Work Sans',sans-serif;color:var(--navy);background:var(--white);border:2px solid var(--navy);border-radius:999px;padding:11px 18px}
+  .next button.main{min-height:46px}
+  .next .acepto{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;line-height:1.45;font-weight:400}
+  .next .acepto input{flex:none;width:20px;height:20px;accent-color:var(--navy)}
+  .next a{color:inherit}
+  .next .ayuda{font-size:14px}
+  .next .trampa{position:absolute;left:-9999px}
+  .next .hablar{border-left:2px solid var(--yellow);padding-left:32px;align-self:center}
+  .next .wa{display:inline-block;margin-top:14px;border:2px solid var(--navy);border-radius:999px;padding:11px 20px;font-weight:700;font-size:15px;text-decoration:none}
+  .next .wa:hover{background:var(--navy);color:var(--white)}
+  .next :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .next.fin{background:var(--navy);color:var(--white);padding:28px}
+  .next.fin h2{font-size:clamp(30px,4.4vw,42px)}
+  .next.fin input[type=email]{border-color:var(--white)}
+  .next.fin button.main{border-color:var(--yellow)}
+  .next.fin .acepto input{accent-color:var(--yellow)}
+  .next.fin a{color:var(--yellow)}
+  .next.fin .wa{border-color:var(--yellow)}
+  .next.fin .wa:hover{background:var(--yellow);color:var(--navy)}
+  .next.fin :focus-visible{outline-color:var(--yellow)}
+  @media(max-width:760px){.next,.next.fin{grid-template-columns:minmax(0,1fr);gap:22px;padding:22px 20px}
+    .next .hablar{border-left:0;border-top:2px solid var(--yellow);padding:22px 0 0}
+    .next .fila button,.next .wa{width:100%;text-align:center}}
+  @media (prefers-reduced-motion:reduce){.next{transition:none}}
+  /* En el modo grabación la invitación no estorba */
+  .next:has(~ #rec:not([hidden])){display:none}
   footer{margin-top:30px;font:700 18px 'Big Shoulders Display',sans-serif;letter-spacing:.5px}
   footer b{color:var(--gold)}
 
@@ -190,6 +225,28 @@
 <details class="voz"><summary>Voces femeninas del navegador</summary><label>Español <select id="vses"></select></label><label>Inglés <select id="vsen"></select></label><p class="timing">La selección automática reconoce voces femeninas por su nombre. Escúchalas para confirmar cómo suenan en tu dispositivo.</p></details>
 <div class="vbox"><button id="recordOpen" type="button" aria-controls="rec" aria-expanded="false">Grabar mi voz en español</button></div>
 </div>
+  <section class="next" id="cierre-can-cant-could" aria-labelledby="nextTitle">
+    <div>
+      <h2 id="nextTitle">Tu guía gratuita</h2>
+      <p>Sigue afirmando tu base. Te envío gratis la guía <strong>Primeros Pasos en Inglés ·&nbsp;Nivel&nbsp;0</strong> a tu correo, junto con recursos y novedades de MMercedesEnglish.</p>
+      <form id="nextForm" action="https://7f6e0f15.sibforms.com/serve/MUIFAMkTvdb5cQazRRBpti3_Ppr8xLr3M1VCn4-FZGKXi-Poe3SZfH0OW9VBrk0M2u2ahNh_Exhim1xeIxVW_11j-BTzz_pzgdz82EHYjrl8Nah9IUOiocAcTuZblfa14Ul0G9MrzAywJY6KhTk0B5cTCLWvpouBh5d3xVU4Pl1x7GDyehO1YFbkiOSkkbAi98OafiJ1uJDt8XONLA==" method="post" target="_blank">
+        <label for="correo">Tu correo electrónico</label>
+        <div class="fila">
+          <input id="correo" type="email" name="EMAIL" autocomplete="email" required maxlength="254" placeholder="tu@correo.com">
+          <button class="main" type="submit">Recibir mi guía</button>
+        </div>
+        <input class="trampa" type="text" name="email_address_check" value="" tabindex="-1" aria-hidden="true" autocomplete="off">
+        <input type="hidden" name="locale" value="es">
+        <label class="acepto"><input type="checkbox" name="OPT_IN" value="1" required><span>Acepto recibir la guía y comunicaciones de MMercedesEnglish. Puedo darme de baja cuando quiera. <a href="./#privacidad" target="_blank" rel="noopener">Privacidad</a>.</span></label>
+        <p class="ayuda" id="nextStatus" role="status">La respuesta se abre en otra pestaña. Si no ves la guía en tu correo, revisa la carpeta de spam.</p>
+      </form>
+    </div>
+    <div class="hablar">
+      <h3>¿Quieres practicar conmigo?</h3>
+      <p>Cuéntame qué te cuesta del inglés y vemos qué clase te sirve.</p>
+      <a class="wa" id="nextWa" href="https://wa.me/19044266634?text=Hola%2C%20Mercedes.%20Vengo%20de%20la%20microclase%20de%20can%2C%20can%E2%80%99t%20y%20could.%20Me%20cuesta%3A%20" target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp</a>
+    </div>
+  </section>
 <section id="rec" hidden aria-labelledby="recTitle"><h2 id="recTitle">Graba tu voz en español</h2><p>Abre una escena y graba cada texto en español. Tu grabación se usará en lugar de la voz del navegador para esa línea. El inglés seguirá con la voz femenina disponible.</p><p>Cada línea indica el tiempo disponible. La grabación se detiene al llegar a ese límite para conservar el ritmo de la clase. Usa Chrome o Edge con permiso de micrófono en una página segura (HTTPS).</p><p>Las grabaciones se guardan en este navegador y dispositivo. Descarga el ZIP como copia; descargarlo no publica los audios.</p><div class="rtop"><strong id="rcount"></strong><button id="rzip" class="main" type="button">Descargar grabaciones (.zip)</button><button id="rclear" type="button">Borrar todas</button><button id="recordClose" type="button">Volver a la microclase</button></div><p id="recordStatus" role="status" aria-live="polite"></p><div id="rlist"></div></section>
 <footer>MMercedes<b>English</b> · Tiny Tips, Big Progress</footer></main>
 <script>
@@ -250,11 +307,26 @@ function paint(){
 }
 function update(){if(!playing)return;let now=performance.now();elapsed=(now-anchor)/1000;
  while(elapsed>=SCENES[idx].duration){const duration=SCENES[idx].duration;
-  if(idx===SCENES.length-1){elapsed=duration;playing=false;complete=true;stopAll();paint();$('play').textContent='Repetir';$('cap').textContent='Microclase completa. Repítela cuando quieras.';return;}
+  if(idx===SCENES.length-1){elapsed=duration;playing=false;complete=true;stopAll();paint();$('play').textContent='Repetir';$('cap').textContent='Microclase completa. Repítela cuando quieras.';showNext();return;}
   elapsed-=duration;anchor+=duration*1000;idx++;stopAll();drawScene();
  }paint();}
 function jump(i){if(recording.key||recording.requesting||recording.saving){recorderStatus('Termina de grabar este texto antes de reproducir la clase.');return;}stopAll();idx=i;elapsed=0;complete=false;anchor=performance.now();playing=true;$('start').classList.add('hide');$('play').textContent='Pausar';drawScene();paint();}
 function pause(){update();if(!playing)return;playing=false;stopAll();$('play').textContent='Continuar';}
+// ---------- Invitación: guía por correo y WhatsApp ----------
+function countEvent(path,title){ try{ window.goatcounter.count({path,title,event:true}); }catch(e){} }
+function showNext(){
+  const n=$('cierre-can-cant-could');
+  if(n.classList.contains('fin') || !$('rec').hidden) return;
+  n.classList.add('fin');
+  $('nextTitle').textContent='Ya practicaste can, can’t y could';
+  $('nextWa').href='https://wa.me/19044266634?text='+encodeURIComponent('Hola, Mercedes. Terminé la microclase de can, can’t y could. Me cuesta: ');
+  countEvent('completa-can-cant-could','Microclase completa: Can, can’t y could');
+  if(!n.contains(document.activeElement)) n.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+$('nextForm').addEventListener('submit',()=>{
+  countEvent('formulario-can-cant-could','Formulario: guía desde Can, can’t y could');
+  $('nextStatus').textContent='Continúa en la pestaña que se abrió. Si la guía no llega a tu correo, revisa la carpeta de spam.';
+});
 SCENES.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=fmt(s.start)+' '+s.ttl;b.onclick=()=>jump(k);$('chips').append(b);});
 $('go').onclick=()=>jump(0);
 $('play').onclick=()=>{if(recording.key||recording.requesting||recording.saving){recorderStatus('Termina de grabar este texto antes de reproducir la clase.');return;}if(complete){jump(0);return;}if(playing){pause();return;}playing=true;anchor=performance.now()-elapsed*1000;lastCue=-1;$('play').textContent='Pausar';paint();};
@@ -394,7 +466,8 @@ async function initializeRecorder(){
 $('recordOpen').onclick=setupRecorder;$('recordStart').onclick=setupRecorder;$('recordClose').onclick=closeRecorder;
 window.addEventListener('pagehide',()=>{clearTimeout(recording.timer);releaseMicrophone();stopPreview();});
 if(location.hash.toLowerCase()==='#grabar'){setupRecorder();}
-</script><!-- Embedded font licenses (SIL Open Font License):
+</script>
+<script src="contador.js" defer></script><!-- Embedded font licenses (SIL Open Font License):
 Google Inc.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
