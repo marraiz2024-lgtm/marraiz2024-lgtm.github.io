@@ -47,13 +47,14 @@ Diseño vigente desde el 21 oct 2026 (PR #23). Las secciones no llevan número v
 1. Inicio (`#inicio`): "Aprende a comunicarte en inglés.", tarjeta "Good morning." y resaltador 3D.
 2. La forma MMercedesEnglish (`#metodo`): 4 pasos, con scrollytelling.
 3. Una pequeña práctica (`#prueba`): mini práctica interactiva de saludos.
-4. Clases para tus objetivos (`#programa`).
-5. Para seguir practicando (`#recursos`).
-6. Primeros Pasos en Inglés (`#guia`): formulario de Brevo.
-7. Detrás de MMercedesEnglish (`#mercedes`): texto en primera persona con la formación de Mercedes (PR #25). Sin foto por ahora: firma "Mercedes.".
-8. Voces de la comunidad (`#testimonios`).
-9. Antes de empezar (`#faq`).
-10. Hablemos de tu inglés (`#contacto`): asistente de 3 pasos que arma un mensaje de WhatsApp en el navegador.
+4. Microclases gratis (`#microclases`): cuatro tarjetas que enlazan `microclase-*.html`. Sin duración visible.
+5. Clases para tus objetivos (`#programa`).
+6. Para seguir practicando (`#recursos`).
+7. Primeros Pasos en Inglés (`#guia`): formulario de Brevo.
+8. Detrás de MMercedesEnglish (`#mercedes`): texto en primera persona con la formación de Mercedes (PR #25). Sin foto por ahora: firma "Mercedes.".
+9. Voces de la comunidad (`#testimonios`).
+10. Antes de empezar (`#faq`).
+11. Hablemos de tu inglés (`#contacto`): asistente de 3 pasos que arma un mensaje de WhatsApp en el navegador.
 
 Además, Privacidad (`#privacidad`), que se despliega.
 

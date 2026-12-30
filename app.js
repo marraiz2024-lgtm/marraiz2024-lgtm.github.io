@@ -15,7 +15,7 @@
   $$('.answer').forEach(b=>b.addEventListener('click',()=>{ $$('.answer').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const [title,body]=messages[b.dataset.answer];const strong=document.createElement('strong'),span=document.createElement('span');strong.textContent=title;span.textContent=body;$('#lessonFeedback').replaceChildren(strong,span);}));
   $('#translationToggle').addEventListener('click',()=>{const open=$('#translation').hidden;$('#translation').hidden=!open;$('#translationToggle').setAttribute('aria-expanded',String(open));$('#translationToggle').textContent=open?'Ocultar traducción':'Mostrar traducción';});
   $('#lessonReset').addEventListener('click',()=>{$$('.answer').forEach(b=>b.setAttribute('aria-pressed','false'));$('#lessonFeedback').textContent='Piensa en el momento del día antes de elegir.';$('#translation').hidden=true;$('#translationToggle').setAttribute('aria-expanded','false');$('#translationToggle').textContent='Mostrar traducción';$('.answer').focus();});
-  $('#newsletterForm').addEventListener('submit',()=>{if($('#newsletterForm').checkValidity())$('#newsletterStatus').textContent='Continúa en la pestaña de Brevo para conocer el resultado de tu solicitud. La suscripción todavía no está confirmada aquí.';});
+  $('#newsletterForm').addEventListener('submit',()=>{if($('#newsletterForm').checkValidity())$('#newsletterStatus').textContent='Continúa en la pestaña de Brevo para conocer el resultado de tu solicitud. La suscripción todavía no está confirmada aquí. Si la guía no llega a tu correo, revisa la carpeta de spam.';});
   const form=$('#conversation'),fields=$$('[data-step]'),name=$('#firstName'),objective=$('#objective');
   let step=0;
   form.noValidate=true;
