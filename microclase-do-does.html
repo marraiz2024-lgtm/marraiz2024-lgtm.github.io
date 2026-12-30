@@ -154,6 +154,30 @@
   .rrow .ok{font-weight:700;font-size:13px}
   .rrow.rec{background:var(--yellow)}
   .vbox{margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}#vstatus{font-size:14px;flex:1;min-width:200px}#vstatus.warn{font-weight:700}
+  /* Cierre: aparece al terminar la microclase */
+  .next{margin-top:22px;background:var(--navy);color:var(--white);border-radius:20px;padding:28px;
+      display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;scroll-margin:16px}
+  .next[hidden]{display:none}
+  .next h2{font:800 clamp(30px,4.4vw,42px)/1.05 'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:.5px}
+  .next h3{font:800 26px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:.5px}
+  .next p{font-size:16px;line-height:1.5;margin-top:10px}
+  .next form{margin-top:18px}
+  .next form>label{display:block;font-weight:600;font-size:15px}
+  .next .fila{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .next input[type=email]{flex:1 1 220px;min-width:0;font:500 16px 'Work Sans',sans-serif;color:var(--navy);background:var(--white);border:2px solid var(--white);border-radius:999px;padding:11px 18px}
+  .next button.main{border-color:var(--yellow);min-height:46px}
+  .next .acepto{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;line-height:1.45;font-weight:400}
+  .next .acepto input{flex:none;width:20px;height:20px;accent-color:var(--yellow)}
+  .next a{color:var(--yellow)}
+  .next .ayuda{font-size:14px}
+  .next .trampa{position:absolute;left:-9999px}
+  .next .hablar{border-left:2px solid var(--navy-2);padding-left:32px;align-self:center}
+  .next .wa{display:inline-block;margin-top:16px;border:2px solid var(--yellow);border-radius:999px;padding:11px 20px;font-weight:700;font-size:15px;text-decoration:none}
+  .next .wa:hover{background:var(--yellow);color:var(--navy)}
+  .next :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+  @media(max-width:760px){.next{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 20px}
+    .next .hablar{border-left:0;border-top:2px solid var(--navy-2);padding:24px 0 0}
+    .next .fila button,.next .wa{width:100%;text-align:center}}
   footer{margin-top:30px;font:700 18px 'Big Shoulders Display',sans-serif;letter-spacing:.5px}
   footer b{color:var(--gold)}
 </style>
@@ -206,6 +230,28 @@
         <button id="next" aria-label="Sección siguiente">Siguiente ›</button>
         <div class="bar"><i id="bar"></i></div>
       </div>
+      <section class="next" id="cierre-do-does" aria-labelledby="nextTitle" hidden>
+        <div>
+          <h2 id="nextTitle">Ya practicaste do y does</h2>
+          <p>Sigue afirmando tu base. Te envío gratis la guía <strong>Primeros Pasos en Inglés ·&nbsp;Nivel&nbsp;0</strong> a tu correo, junto con recursos y novedades de MMercedesEnglish.</p>
+          <form id="nextForm" action="https://7f6e0f15.sibforms.com/serve/MUIFAMkTvdb5cQazRRBpti3_Ppr8xLr3M1VCn4-FZGKXi-Poe3SZfH0OW9VBrk0M2u2ahNh_Exhim1xeIxVW_11j-BTzz_pzgdz82EHYjrl8Nah9IUOiocAcTuZblfa14Ul0G9MrzAywJY6KhTk0B5cTCLWvpouBh5d3xVU4Pl1x7GDyehO1YFbkiOSkkbAi98OafiJ1uJDt8XONLA==" method="post" target="_blank">
+            <label for="correo">Tu correo electrónico</label>
+            <div class="fila">
+              <input id="correo" type="email" name="EMAIL" autocomplete="email" required maxlength="254" placeholder="tu@correo.com">
+              <button class="main" type="submit">Recibir mi guía</button>
+            </div>
+            <input class="trampa" type="text" name="email_address_check" value="" tabindex="-1" aria-hidden="true" autocomplete="off">
+            <input type="hidden" name="locale" value="es">
+            <label class="acepto"><input type="checkbox" name="OPT_IN" value="1" required><span>Acepto recibir la guía y comunicaciones de MMercedesEnglish. Puedo darme de baja cuando quiera. <a href="./#privacidad" target="_blank" rel="noopener">Privacidad</a>.</span></label>
+            <p class="ayuda" id="nextStatus" role="status">La respuesta se abre en otra pestaña. Revisa también tu correo.</p>
+          </form>
+        </div>
+        <div class="hablar">
+          <h3>¿Quieres practicar conmigo?</h3>
+          <p>Cuéntame qué te cuesta del inglés y vemos qué clase te sirve.</p>
+          <a class="wa" href="https://wa.me/19044266634?text=Hola%2C%20Mercedes.%20Termin%C3%A9%20la%20microclase%20de%20do%20y%20does.%20Me%20cuesta%3A%20" target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp</a>
+        </div>
+      </section>
       <div class="chips" id="chips"></div>
       <div class="vbox">
         <button id="vtest" type="button">Probar voz</button>
@@ -661,13 +707,28 @@ async function run(i){
     if(my!==token) return;
     if(ls && !st.listen) ls.classList.remove('listening');
     if(st.wait){ await countdown(st.wait, st.label, my); }
-    if(st.done){ $('bar').style.width='100%'; caption('Microclase completa. Repítela cuando quieras.'); $('play').textContent='Repetir'; playing=false; return; }
+    if(st.done){ $('bar').style.width='100%'; caption('Microclase completa. Repítela cuando quieras.'); $('play').textContent='Repetir'; playing=false; showNext(); return; }
     await sleep(250);
   }
   if(my!==token) return;
   setLine(null);
   if(playing && i < SCENES.length-1){ await sleep(500); if(my===token) run(i+1); }
 }
+
+// ---------- Cierre: guía por correo y WhatsApp ----------
+function countEvent(path,title){ try{ window.goatcounter.count({path,title,event:true}); }catch(e){} }
+function showNext(){
+  const n=$('cierre-do-does'), first=n.hidden;
+  n.hidden=false;
+  if(first){
+    countEvent('completa-do-does','Microclase completa: Do y does');
+    n.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  }
+}
+$('nextForm').addEventListener('submit',()=>{
+  countEvent('formulario-do-does','Formulario: guía desde Do y does');
+  $('nextStatus').textContent='Continúa en la pestaña que se abrió para ver el resultado de tu solicitud.';
+});
 
 // ---------- Controles ----------
 SCENES.forEach((s,k)=>{
@@ -758,5 +819,6 @@ async function setupRecorder(){
 }
 if(location.hash.toLowerCase()==='#grabar'){ setupRecorder(); }
 </script>
+<script src="contador.js" defer></script>
 </body>
 </html>
