@@ -154,30 +154,40 @@
   .rrow .ok{font-weight:700;font-size:13px}
   .rrow.rec{background:var(--yellow)}
   .vbox{margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}#vstatus{font-size:14px;flex:1;min-width:200px}#vstatus.warn{font-weight:700}
-  /* Cierre: aparece al terminar la microclase */
-  .next{margin-top:22px;background:var(--navy);color:var(--white);border-radius:20px;padding:28px;
-      display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;scroll-margin:16px}
-  .next[hidden]{display:none}
-  .next h2{font:800 clamp(30px,4.4vw,42px)/1.05 'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:.5px}
-  .next h3{font:800 26px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:.5px}
-  .next p{font-size:16px;line-height:1.5;margin-top:10px}
-  .next form{margin-top:18px}
+  /* Invitación: siempre visible debajo de la clase. Al terminar pasa a navy (.fin) */
+  .next{margin-top:28px;background:var(--white);color:var(--navy);border:2px solid var(--navy);border-radius:20px;padding:22px 26px;
+      display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;scroll-margin:16px;transition:background .4s,color .4s}
+  .next h2{font:800 28px/1.05 'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:.5px}
+  .next h3{font:800 24px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:.5px}
+  .next p{font-size:16px;line-height:1.5;margin-top:8px}
+  .next form{margin-top:14px}
   .next form>label{display:block;font-weight:600;font-size:15px}
   .next .fila{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-  .next input[type=email]{flex:1 1 220px;min-width:0;font:500 16px 'Work Sans',sans-serif;color:var(--navy);background:var(--white);border:2px solid var(--white);border-radius:999px;padding:11px 18px}
-  .next button.main{border-color:var(--yellow);min-height:46px}
+  .next input[type=email]{flex:1 1 220px;min-width:0;font:500 16px 'Work Sans',sans-serif;color:var(--navy);background:var(--white);border:2px solid var(--navy);border-radius:999px;padding:11px 18px}
+  .next button.main{min-height:46px}
   .next .acepto{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;line-height:1.45;font-weight:400}
-  .next .acepto input{flex:none;width:20px;height:20px;accent-color:var(--yellow)}
-  .next a{color:var(--yellow)}
+  .next .acepto input{flex:none;width:20px;height:20px;accent-color:var(--navy)}
+  .next a{color:inherit}
   .next .ayuda{font-size:14px}
   .next .trampa{position:absolute;left:-9999px}
-  .next .hablar{border-left:2px solid var(--navy-2);padding-left:32px;align-self:center}
-  .next .wa{display:inline-block;margin-top:16px;border:2px solid var(--yellow);border-radius:999px;padding:11px 20px;font-weight:700;font-size:15px;text-decoration:none}
-  .next .wa:hover{background:var(--yellow);color:var(--navy)}
-  .next :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-  @media(max-width:760px){.next{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 20px}
-    .next .hablar{border-left:0;border-top:2px solid var(--navy-2);padding:24px 0 0}
+  .next .hablar{border-left:2px solid #e8e2d0;padding-left:32px;align-self:center}
+  .next .wa{display:inline-block;margin-top:14px;border:2px solid var(--navy);border-radius:999px;padding:11px 20px;font-weight:700;font-size:15px;text-decoration:none}
+  .next .wa:hover{background:var(--navy);color:var(--white)}
+  .next :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .next.fin{background:var(--navy);color:var(--white);padding:28px}
+  .next.fin h2{font-size:clamp(30px,4.4vw,42px)}
+  .next.fin input[type=email]{border-color:var(--white)}
+  .next.fin button.main{border-color:var(--yellow)}
+  .next.fin .acepto input{accent-color:var(--yellow)}
+  .next.fin a{color:var(--yellow)}
+  .next.fin .hablar{border-color:var(--navy-2)}
+  .next.fin .wa{border-color:var(--yellow)}
+  .next.fin .wa:hover{background:var(--yellow);color:var(--navy)}
+  .next.fin :focus-visible{outline-color:var(--yellow)}
+  @media(max-width:760px){.next,.next.fin{grid-template-columns:minmax(0,1fr);gap:22px;padding:22px 20px}
+    .next .hablar{border-left:0;border-top:2px solid #e8e2d0;padding:22px 0 0}
     .next .fila button,.next .wa{width:100%;text-align:center}}
+  @media (prefers-reduced-motion:reduce){.next{transition:none}}
   footer{margin-top:30px;font:700 18px 'Big Shoulders Display',sans-serif;letter-spacing:.5px}
   footer b{color:var(--gold)}
 </style>
@@ -230,9 +240,18 @@
         <button id="next" aria-label="Sección siguiente">Siguiente ›</button>
         <div class="bar"><i id="bar"></i></div>
       </div>
-      <section class="next" id="cierre-do-does" aria-labelledby="nextTitle" hidden>
+      <div class="chips" id="chips"></div>
+      <div class="vbox">
+        <button id="vtest" type="button">Probar voz</button>
+        <span id="vstatus" role="status"></span>
+      </div>
+      <details class="voz"><summary>Cambiar la voz</summary>
+        <label>Español <select id="vses"></select></label>
+        <label>Inglés <select id="vsen"></select></label>
+      </details>
+      <section class="next" id="cierre-do-does" aria-labelledby="nextTitle">
         <div>
-          <h2 id="nextTitle">Ya practicaste do y does</h2>
+          <h2 id="nextTitle">Tu guía gratuita</h2>
           <p>Sigue afirmando tu base. Te envío gratis la guía <strong>Primeros Pasos en Inglés ·&nbsp;Nivel&nbsp;0</strong> a tu correo, junto con recursos y novedades de MMercedesEnglish.</p>
           <form id="nextForm" action="https://7f6e0f15.sibforms.com/serve/MUIFAMkTvdb5cQazRRBpti3_Ppr8xLr3M1VCn4-FZGKXi-Poe3SZfH0OW9VBrk0M2u2ahNh_Exhim1xeIxVW_11j-BTzz_pzgdz82EHYjrl8Nah9IUOiocAcTuZblfa14Ul0G9MrzAywJY6KhTk0B5cTCLWvpouBh5d3xVU4Pl1x7GDyehO1YFbkiOSkkbAi98OafiJ1uJDt8XONLA==" method="post" target="_blank">
             <label for="correo">Tu correo electrónico</label>
@@ -249,18 +268,9 @@
         <div class="hablar">
           <h3>¿Quieres practicar conmigo?</h3>
           <p>Cuéntame qué te cuesta del inglés y vemos qué clase te sirve.</p>
-          <a class="wa" href="https://wa.me/19044266634?text=Hola%2C%20Mercedes.%20Termin%C3%A9%20la%20microclase%20de%20do%20y%20does.%20Me%20cuesta%3A%20" target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp</a>
+          <a class="wa" id="nextWa" href="https://wa.me/19044266634?text=Hola%2C%20Mercedes.%20Vengo%20de%20la%20microclase%20de%20do%20y%20does.%20Me%20cuesta%3A%20" target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp</a>
         </div>
       </section>
-      <div class="chips" id="chips"></div>
-      <div class="vbox">
-        <button id="vtest" type="button">Probar voz</button>
-        <span id="vstatus" role="status"></span>
-      </div>
-      <details class="voz"><summary>Cambiar la voz</summary>
-        <label>Español <select id="vses"></select></label>
-        <label>Inglés <select id="vsen"></select></label>
-      </details>
     </div>
   </div>
   <section id="rec" hidden>
@@ -715,15 +725,16 @@ async function run(i){
   if(playing && i < SCENES.length-1){ await sleep(500); if(my===token) run(i+1); }
 }
 
-// ---------- Cierre: guía por correo y WhatsApp ----------
+// ---------- Invitación: guía por correo y WhatsApp ----------
 function countEvent(path,title){ try{ window.goatcounter.count({path,title,event:true}); }catch(e){} }
 function showNext(){
-  const n=$('cierre-do-does'), first=n.hidden;
-  n.hidden=false;
-  if(first){
-    countEvent('completa-do-does','Microclase completa: Do y does');
-    n.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-  }
+  const n=$('cierre-do-does');
+  if(n.classList.contains('fin')) return;
+  n.classList.add('fin');
+  $('nextTitle').textContent='Ya practicaste do y does';
+  $('nextWa').href='https://wa.me/19044266634?text='+encodeURIComponent('Hola, Mercedes. Terminé la microclase de do y does. Me cuesta: ');
+  countEvent('completa-do-does','Microclase completa: Do y does');
+  if(!n.contains(document.activeElement)) n.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 }
 $('nextForm').addEventListener('submit',()=>{
   countEvent('formulario-do-does','Formulario: guía desde Do y does');
