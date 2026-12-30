@@ -142,8 +142,8 @@ const hdr = (s) => {
   // 1 PORTADA
   sec("Apertura");
   let s = slide("MM_COVER", "Apertura");
-  card(s, "Pastilla microclase", 0.6, 1.3, 2.6, 0.5, C.accent1);
-  txt(s, "Texto pastilla", "Microclase · 8 min", 0.6, 1.3, 2.6, 0.5, { fontSize: 16, bold: true, align: "center" });
+  card(s, "Pastilla microclase", 0.6, 1.3, 1.6, 0.5, C.accent1);
+  txt(s, "Texto pastilla", "Microclase", 0.6, 1.3, 1.6, 0.5, { fontSize: 16, bold: true, align: "center" });
   txt(s, "Título portada", T("Do or does?"), 0.6, 1.95, 7.7, 2.2, { fontFace: "Big Shoulders Display", fontSize: 72, bold: true, valign: "top" });
   txt(s, "Subtítulo portada", "El auxiliar que te ayuda a preguntar y a negar en presente simple.", 0.6, 3.5, 7.4, 1.5, { fontSize: 26, valign: "top" });
   card(s, "Lema", 0.6, 6.1, 4.2, 0.55, C.text1);
