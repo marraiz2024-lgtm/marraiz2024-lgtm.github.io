@@ -53,4 +53,45 @@
     addEventListener('resize',queueStory);
     updateStory();
   }
+
+  // Movimiento 3D al hacer scroll: tarjetas y títulos entran girando desde distintos lados y quedan con una leve inclinación. El efecto sigue al scroll (también hacia atrás). Sin efecto con movimiento reducido; con «Pausar movimiento» todo queda en su posición final.
+  if(!reduced.matches&&!requestedReduced){
+    const root=document.documentElement;root.classList.add('m3d');
+    const items=[];const narrow=()=>innerWidth<=700;
+    const add=(sel,fn)=>$$(sel).forEach((el,i)=>{el.dataset.m3d='';items.push({el,top:0,h:0,...fn(i)});});
+    add('.section h2',()=>({y:70,rx:-28}));
+    add('.plan',i=>({x:i?280:-280,y:140,z:-220,rx:30,ry:i?-42:42,rz:i?14:-14,rest:i?1.4:-1.2,o:i?'100% 100%':'0% 100%'}));
+    add('.other-options>article',i=>({x:i?180:-180,y:90,z:-120,ry:i?-28:28,rz:i?6:-6,rest:i?-.6:.6}));
+    add('.quote',i=>({x:i%2?240:-240,y:150,z:-160,rx:38,ry:i%2?-34:34,rz:i%2?16:-16,rest:[-2.2,1.8,-1.4,2.4][i%4]}));
+    add('.resource-item',()=>({x:-160,y:30,z:-80,ry:60,o:'0% 50%'}));
+    add('.answer',i=>({x:-50,ry:-85,rest:[-.8,.7,-.5][i]||0,o:'0% 50%'}));
+    add('.practice-sheet',()=>({y:170,z:-120,rx:55,rz:-9,rest:-1.2,o:'50% 0%'}));
+    add('.microclass',i=>({x:i%2?220:-220,y:130,z:-150,rx:30,ry:i%2?-34:34,rz:i%2?12:-12,rest:[-1.2,1.4,-0.8,1.6][i%4]}));
+    add('.about-photo',()=>({x:-200,y:120,z:-160,ry:38,rz:-12,rest:-2,o:'0% 100%'}));
+    add('.faq-group',i=>({x:i%2?90:-90,y:60,ry:i%2?-16:16}));
+    const measure=()=>{items.forEach(it=>{it.el.style.transform='none';it.p=null;it.c=null;});items.forEach(it=>{const r=it.el.getBoundingClientRect();it.top=r.top+scrollY;it.h=r.height;});queue();};
+    const ease=x=>1-Math.pow(1-x,3);
+    let queued=false;
+    const frame=()=>{
+      queued=false;const vh=innerHeight,y=scrollY,still=document.body.classList.contains('motion-paused'),k=narrow()?.45:1;let moving=false;
+      items.forEach(it=>{
+        const top=it.top-y;if(top>vh*1.4||top+it.h<-vh*.4)return;
+        const target=still?1:Math.min(1,Math.max(0,(vh*1.02-top)/(vh*.7)));
+        // El valor sigue al scroll con retraso: el giro se completa con calma aunque el dedo deslice rápido.
+        let p=it.c==null?target:it.c+(target-it.c)*.075;
+        if(Math.abs(target-p)<.002)p=target;else moving=true;
+        it.c=p;if(p===it.p)return;it.p=p;const q=1-ease(p);
+        it.el.style.transformOrigin=it.o||'50% 50%';
+        it.el.style.transform=`perspective(1300px) translate3d(${(it.x||0)*q*k}px,${(it.y||0)*q}px,${(it.z||0)*q}px) rotateX(${(it.rx||0)*q}deg) rotateY(${(it.ry||0)*q*k}deg) rotateZ(${(it.rest||0)*(narrow()?.5:1)+(it.rz||0)*q*k}deg)`;
+        it.el.style.opacity=Math.min(1,p*1.6).toFixed(3);
+      });
+      if(moving)queue();
+    };
+    const queue=()=>{if(!queued){queued=true;requestAnimationFrame(frame);}};
+    addEventListener('scroll',queue,{passive:true});
+    let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(measure,120);});
+    if('ResizeObserver'in window){let ro=0;new ResizeObserver(()=>{cancelAnimationFrame(ro);ro=requestAnimationFrame(measure);}).observe(document.body);}
+    new MutationObserver(()=>{items.forEach(it=>{it.p=null;if(document.body.classList.contains('motion-paused'))it.c=null;});queue();}).observe(document.body,{attributes:true,attributeFilter:['class']});
+    addEventListener('load',measure);document.fonts?.ready.then(measure);measure();
+  }
 })();

@@ -37,3 +37,19 @@ input[type=email],input[type=text],textarea,.radio-choice,.answer{border-color:#
 /* Microclases gratis: cuatro tarjetas que abren cada clase. */
 .microclasses{border-top:1px solid var(--line)}.microclass-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}.microclass{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--navy);padding:32px;text-decoration:none;transition:box-shadow .2s}.microclass:hover{box-shadow:8px 8px 0 var(--yellow)}.microclass h3{font-size:2.5rem;letter-spacing:-.015em}.microclass p{font-size:.9rem;margin-top:12px}.microclass .microclass-phrase{font:italic 400 1.2rem/1.5 Lora,serif;margin:20px 0 26px}.microclass-link{margin-top:auto;border-top:1px solid var(--line);padding-top:17px;display:flex;justify-content:space-between;font-size:.8rem;font-weight:700}
 @media(max-width:700px){.microclass-grid{grid-template-columns:1fr;gap:18px}.microclass{padding:25px}.microclass h3{font-size:2.3rem}}
+/* Movimiento 3D al hacer scroll (feat/mas-movimiento). Solo con JS y sin movimiento reducido: .m3d lo agrega app.js. */
+.m3d .plans{border:0;gap:34px;padding:14px 0 10px}
+.m3d .plan,.m3d .plan+.plan{background:var(--white);border:1px solid var(--navy);padding:36px 38px 34px;box-shadow:10px 10px 0 var(--yellow)}
+.m3d .plan+.plan{background:var(--yellow);box-shadow:10px 10px 0 var(--navy)}
+.m3d .plan+.plan .plan-payment{border-top-color:#0d1b3e40}
+.m3d .quotes{gap:34px 44px;padding:10px 0 30px}
+.m3d .quote{background:var(--white);border:1px solid var(--navy);padding:30px 34px;box-shadow:8px 8px 0 var(--yellow);position:relative}
+.m3d .quote:nth-child(4n+2){background:var(--yellow);box-shadow:8px 8px 0 var(--navy)}
+.m3d .quote:nth-child(4n+3){background:var(--navy);color:var(--cream);box-shadow:8px 8px 0 var(--yellow)}
+.m3d .quote:nth-child(even){margin-top:46px;margin-bottom:-46px}
+.m3d [data-m3d]{will-change:transform,opacity;backface-visibility:hidden}
+@media(max-width:700px){.m3d .plans{gap:26px}.m3d .plan,.m3d .plan+.plan{padding:28px 24px 30px;border:1px solid var(--navy)}.m3d .quotes{gap:22px}.m3d .quote:nth-child(even){margin:0}.m3d .quote{padding:24px 24px}}
+@media print{[data-m3d]{transform:none!important;opacity:1!important}}
+.about-photo{margin:0 0 34px;max-width:380px;border:1px solid var(--navy);box-shadow:10px 10px 0 var(--yellow);background:var(--white)}
+.about-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+@media(max-width:700px){.about-photo{max-width:300px;box-shadow:7px 7px 0 var(--yellow)}}
