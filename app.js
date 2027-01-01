@@ -73,7 +73,7 @@
     const ease=x=>1-Math.pow(1-x,3);
     let queued=false;
     const frame=()=>{
-      queued=false;const vh=innerHeight,y=scrollY,still=document.body.classList.contains('motion-paused'),k=narrow()?.45:1;let moving=false;
+      queued=false;const vh=innerHeight,y=scrollY,still=document.body.classList.contains('motion-paused'),k=narrow()?.8:1;let moving=false;
       items.forEach(it=>{
         const top=it.top-y;if(top>vh*1.4||top+it.h<-vh*.4)return;
         const target=still?1:Math.min(1,Math.max(0,(vh*1.02-top)/(vh*.7)));
@@ -82,7 +82,7 @@
         if(Math.abs(target-p)<.002)p=target;else moving=true;
         it.c=p;if(p===it.p)return;it.p=p;const q=1-ease(p);
         it.el.style.transformOrigin=it.o||'50% 50%';
-        it.el.style.transform=`perspective(1300px) translate3d(${(it.x||0)*q*k}px,${(it.y||0)*q}px,${(it.z||0)*q}px) rotateX(${(it.rx||0)*q}deg) rotateY(${(it.ry||0)*q*k}deg) rotateZ(${(it.rest||0)*(narrow()?.5:1)+(it.rz||0)*q*k}deg)`;
+        it.el.style.transform=`perspective(1300px) translate3d(${(it.x||0)*q*k}px,${(it.y||0)*q}px,${(it.z||0)*q}px) rotateX(${(it.rx||0)*q}deg) rotateY(${(it.ry||0)*q*k}deg) rotateZ(${(it.rest||0)*(narrow()?.8:1)+(it.rz||0)*q*k}deg)`;
         it.el.style.opacity=Math.min(1,p*1.6).toFixed(3);
       });
       if(moving)queue();
