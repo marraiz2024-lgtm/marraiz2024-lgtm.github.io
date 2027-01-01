@@ -51,7 +51,7 @@ Diseño vigente desde el 21 oct 2026 (PR #23). Las secciones no llevan número v
 5. Clases para tus objetivos (`#programa`).
 6. Para seguir practicando (`#recursos`).
 7. Primeros Pasos en Inglés (`#guia`): formulario de Brevo.
-8. Detrás de MMercedesEnglish (`#mercedes`): texto en primera persona con la formación de Mercedes (PR #25). Foto real aprobada por Mercedes el 1 ene 2027 (`mercedes-about.webp`, 4:5, solo ajuste de luz y color, sin retoque de rostro) sobre la firma "Mercedes.".
+8. Detrás de MMercedesEnglish (`#mercedes`): texto en primera persona con la formación de Mercedes (PR #25). Foto real aprobada por Mercedes el 1 ene 2027 (`mercedes-about.webp`, 4:5, recortada a la altura de los hombros y volteada horizontalmente para que mire hacia el texto, por pedido de Mercedes; solo ajuste de luz y color, sin retoque de rostro) sobre la firma "Mercedes.".
 9. Voces de la comunidad (`#testimonios`).
 10. Antes de empezar (`#faq`).
 11. Hablemos de tu inglés (`#contacto`): asistente de 3 pasos que arma un mensaje de WhatsApp en el navegador.
