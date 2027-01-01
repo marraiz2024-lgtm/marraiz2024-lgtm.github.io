@@ -51,7 +51,7 @@ Diseño vigente desde el 21 oct 2026 (PR #23). Las secciones no llevan número v
 5. Clases para tus objetivos (`#programa`).
 6. Para seguir practicando (`#recursos`).
 7. Primeros Pasos en Inglés (`#guia`): formulario de Brevo.
-8. Detrás de MMercedesEnglish (`#mercedes`): texto en primera persona con la formación de Mercedes (PR #25). Foto real aprobada por Mercedes el 1 ene 2027 (`mercedes-about.webp`, 4:5, solo ajuste de luz y color, sin retoque de rostro) sobre la firma "Mercedes.".
+8. Detrás de MMercedesEnglish (`#mercedes`): texto en primera persona con la formación de Mercedes (PR #25). Foto real aprobada por Mercedes el 1 ene 2027 (`mercedes-about.webp`, 4:5, blusa navy de cuello en V, sonriendo, de frente, recortada de la cabeza a un poco debajo de los hombros; solo ajuste de luz y color, sin retoque de rostro ni volteo) sobre la firma "Mercedes.".
 9. Voces de la comunidad (`#testimonios`).
 10. Antes de empezar (`#faq`).
 11. Hablemos de tu inglés (`#contacto`): asistente de 3 pasos que arma un mensaje de WhatsApp en el navegador.
@@ -113,4 +113,4 @@ Bloqueante:
 
 Marca:
 
-- Foto de "Detrás de MMercedesEnglish": resuelta el 1 ene 2027. La aprobada lleva blusa color vino y lentes rosados, fuera de la guía de vestuario; si Mercedes se hace fotos con suéter navy o negro, reemplazarla.
+- Foto de "Detrás de MMercedesEnglish": resuelta el 1 ene 2027 con una foto en blusa navy y sonriendo, elegida por Mercedes. Los lentes son rosados, no color vino: es su par real.
