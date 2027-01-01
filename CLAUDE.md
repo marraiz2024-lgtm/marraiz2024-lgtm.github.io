@@ -51,7 +51,7 @@ Diseño vigente desde el 21 oct 2026 (PR #23). Las secciones no llevan número v
 5. Clases para tus objetivos (`#programa`).
 6. Para seguir practicando (`#recursos`).
 7. Primeros Pasos en Inglés (`#guia`): formulario de Brevo.
-8. Detrás de MMercedesEnglish (`#mercedes`): texto en primera persona con la formación de Mercedes (PR #25). Sin foto por ahora: firma "Mercedes.".
+8. Detrás de MMercedesEnglish (`#mercedes`): texto en primera persona con la formación de Mercedes (PR #25). Foto real aprobada por Mercedes el 1 ene 2027 (`mercedes-about.webp`, 4:5, solo ajuste de luz y color, sin retoque de rostro) sobre la firma "Mercedes.".
 9. Voces de la comunidad (`#testimonios`).
 10. Antes de empezar (`#faq`).
 11. Hablemos de tu inglés (`#contacto`): asistente de 3 pasos que arma un mensaje de WhatsApp en el navegador.
@@ -74,7 +74,8 @@ El formulario de Brevo se probó de punta a punta en octubre de 2026 y funcionab
 
 - Inicio: resaltador 3D animado (`assets/scene.js`), cargado desde `app.js`. No se carga con movimiento reducido del sistema, ahorro de datos, `?movimiento=reducido` ni `?sin3d`; en esos casos queda la ilustración fija.
 - Scrollytelling en `#metodo` (10 dic 2026, PR #32): el paso del centro de la pantalla se resalta, los demás se atenúan y una línea amarilla avanza junto a los pasos. Código: último bloque de `app.js` y reglas `.method-steps.story` al final de `styles.css`. No se activa con movimiento reducido. Al imprimir se ve completo.
-- Decisión de Mercedes (10 dic 2026): no agregar más parallax ni efectos 3D.
+- Decisión de Mercedes (10 dic 2026): no agregar más parallax ni efectos 3D. Reemplazada el 1 ene 2027: Mercedes pidió y aprobó más movimiento.
+- Movimiento 3D al hacer scroll (1 ene 2027, rama `feat/mas-movimiento`): títulos, tarjetas de microclases, planes, recursos, práctica, foto, testimonios y FAQ entran girando desde distintos lados y quedan con una leve inclinación. El giro sigue al scroll con retraso suave. Planes y testimonios pasaron a tarjetas con fondo y sombra (clase `.m3d`). Código: bloque «Movimiento 3D» al final de `app.js` y reglas `.m3d` en `styles.css`. No se activa con movimiento reducido; con «Pausar movimiento» todo queda en su posición final.
 
 ## Reglas que no se rompen
 
@@ -112,4 +113,4 @@ Bloqueante:
 
 Marca:
 
-- Foto real para "Detrás de MMercedesEnglish". Las de noviembre de 2026 no se aprobaron. Espera una que Mercedes apruebe y súbela como archivo relativo.
+- Foto de "Detrás de MMercedesEnglish": resuelta el 1 ene 2027. La aprobada lleva blusa color vino y lentes rosados, fuera de la guía de vestuario; si Mercedes se hace fotos con suéter navy o negro, reemplazarla.
