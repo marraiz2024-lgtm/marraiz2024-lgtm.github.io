@@ -94,4 +94,7 @@
     new MutationObserver(()=>{items.forEach(it=>{it.p=null;if(document.body.classList.contains('motion-paused'))it.c=null;});queue();}).observe(document.body,{attributes:true,attributeFilter:['class']});
     addEventListener('load',measure);document.fonts?.ready.then(measure);measure();
   }
+
+  // Enlaces con ancla desde fuera (Instagram, TikTok, WhatsApp): algunos navegadores de apps abren la página arriba. Al terminar de cargar, se vuelve a llevar a la sección del enlace.
+  (()=>{const id=decodeURIComponent(location.hash.slice(1));if(!id||id==='privacidad')return;const go=()=>{const t=document.getElementById(id);if(t&&Math.abs(t.getBoundingClientRect().top)>120)t.scrollIntoView({block:'start'});};addEventListener('load',()=>{go();setTimeout(go,600);},{once:true});})();
 })();

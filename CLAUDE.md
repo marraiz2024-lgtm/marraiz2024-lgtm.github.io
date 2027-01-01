@@ -35,6 +35,7 @@ Las microclases (`microclase-*.html`, `.pptx`, `audio/`, `tools/`) se rigen por 
 - `CNAME`: dominio propio. No borrar ni editar: sin él, la página deja de responder en `mmercedesenglish.com`.
 - `sitemap.xml`: portada, Tips y cada lección. Al publicar una lección nueva en `tips/`, agrega su URL aquí.
 - `404.html`, `robots.txt`.
+- `recursos/` y `microclases/`: enlaces cortos para redes (`mmercedesenglish.com/recursos/` y `/microclases/`). Redirigen a `/#recursos` y `/#microclases`. Úsalos en Instagram y TikTok: algunos navegadores de apps pierden el `#` del enlace. `app.js` además vuelve a llevar a la sección del ancla al terminar de cargar. Nunca borrarlos mientras estén en las bios.
 - `AGENTS.md`: instrucciones para Codex y otros agentes, centradas en las microclases.
 - `README.md`: contiene una versión antigua de la landing. La clave de Brevo que aparece ahí está desactivada (confirmado).
 
